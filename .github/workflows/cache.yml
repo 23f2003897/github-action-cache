@@ -1,0 +1,27 @@
+name: Cache Example
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Cache dependencies
+        id: cache-deps
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: cache-6cb62b3
+
+      - name: prime-cache-6cb62b3
+        run: echo "Cache hit = ${{ steps.cache-deps.outputs.cache-hit }}"
+
+      - name: Install packages
+        run: npm install
